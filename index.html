@@ -35,15 +35,26 @@ nav a:hover{color:var(--azul)}
 .btn-azul:hover{background:var(--azul-esc)}
 .btn-branco{background:#fff;color:var(--azul)}
 .btn-linha{border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn-chamado{border:2px solid var(--azul);color:var(--azul)}
+.btn-chamado:hover{background:#eef3ff}
+.contato .acoes{display:flex;gap:14px;flex-wrap:wrap}
 nav .btn{padding:10px 20px;font-size:14px}
 /* hero */
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 70% 30%,#0a45c9 0%,var(--azul) 50%,var(--azul-esc) 100%)}
-.hero .wrap{position:relative;z-index:1;padding-top:110px;padding-bottom:120px}
+.hero{padding:0;position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 70% 30%,#0a45c9 0%,var(--azul) 50%,var(--azul-esc) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:104px}
 .hero .selo{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;margin-bottom:26px}
 .hero h1{font-size:clamp(38px,6vw,66px);line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:0;max-width:720px}
 .hero p{font-size:clamp(17px,2vw,20px);max-width:620px;margin:26px 0 38px;opacity:.93}
 .hero .acoes{display:flex;gap:14px;flex-wrap:wrap}
 .hero .cubo{position:absolute;right:-90px;top:50%;transform:translateY(-50%);width:560px;opacity:.10;pointer-events:none}
+/* faixa do chamado */
+section.faixa{padding:0;background:var(--cinza)}
+.faixa .caixa{position:relative;z-index:2;display:flex;align-items:center;gap:26px;background:#fff;border:1px solid var(--borda);border-radius:20px;padding:30px 34px;margin-top:-48px;box-shadow:0 18px 44px rgba(3,54,168,.14)}
+.faixa .ic{flex:none;margin:0;color:#fff}
+.faixa h2{margin:0 0 4px;font-size:clamp(21px,2.6vw,27px);line-height:1.2;font-weight:800;letter-spacing:-.5px}
+.faixa p{margin:0;color:var(--sub);font-size:16px}
+.faixa .btn{flex:none;margin-left:auto}
+.faixa + section{padding-top:80px}
 /* seções */
 section{padding:96px 0}
 .titulo{max-width:680px;margin-bottom:52px}
@@ -68,6 +79,11 @@ section{padding:96px 0}
 .marcas span{background:var(--cinza);border:1px solid var(--borda);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#33373f}
 .sobre .lado{background:var(--preto);border-radius:24px;padding:56px 40px;display:flex;align-items:center;justify-content:center}
 .sobre .lado img{width:100%;max-width:300px}
+/* bloco "foto" (pausado): .sobre .lado.foto{padding:0;display:block;overflow:hidden;max-width:420px;justify-self:center;width:100%} .sobre .lado.foto img{display:block;max-width:none;aspect-ratio:4/5;object-fit:cover} */
+.sobre .lado figcaption{padding:22px 26px 26px;color:#fff}
+.sobre .lado figcaption b{display:block;font-size:19px;font-weight:700}
+.sobre .lado figcaption span{display:block;color:#c7ccd8;font-size:14px;margin-top:4px}
+.sobre .lado figcaption em{display:block;font-style:normal;color:#8f97a8;font-size:13px;margin-top:12px;line-height:1.5}
 /* contato */
 .contato{background:var(--preto);color:#fff}
 .contato .caixa{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
@@ -88,9 +104,17 @@ footer img{height:34px}
 .zap svg{width:32px;height:32px}
 @media (max-width:860px){
   nav a:not(.btn){display:none}
+  nav .btn-azul{display:none}
+  nav{gap:0}
+  nav .btn{white-space:nowrap;padding:8px 14px;font-size:13px;gap:7px}
+  nav .btn svg{width:17px;height:17px}
+  .topo{height:68px}
+  .topo img{height:32px}
   .sobre,.contato .caixa{grid-template-columns:1fr}
   .hero .cubo{width:380px;right:-140px;opacity:.08}
   section{padding:70px 0}
+  .faixa .caixa{flex-direction:column;align-items:flex-start;gap:18px;padding:26px 24px}
+  .faixa .btn{margin-left:0;width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -103,6 +127,7 @@ footer img{height:34px}
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
+      <a class="btn btn-chamado" href="chamado/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg> Abra seu chamado</a>
       <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> WhatsApp</a>
     </nav>
   </div>
@@ -114,10 +139,23 @@ footer img{height:34px}
   <div class="wrap">
     <span class="selo">25 anos cuidando da TI de empresas</span>
     <h1>TI completa para a sua empresa funcionar sem parar.</h1>
-    <p>Suporte, redes, segurança, servidores, cabeamento estruturado, fibra óptica e automação. Atendimento presencial em Uberlândia e região e remoto para todo o Brasil.</p>
+    <p>Suporte, redes, segurança, servidores, cabeamento estruturado, fibra óptica e automação. Onde você estiver, estamos prontos para te atender.</p>
     <div class="acoes">
       <a class="btn btn-branco" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> Falar no WhatsApp</a>
-      <a class="btn btn-linha" href="#servicos">Ver serviços</a>
+      <a class="btn btn-linha" href="chamado/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg> Abra seu chamado</a>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" aria-label="Abrir chamado">
+  <div class="wrap">
+    <div class="caixa">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg></div>
+      <div>
+        <h2>Precisa de suporte? Abra seu chamado aqui!</h2>
+        <p>Conte o que está acontecendo e nossa equipe cuida do resto.</p>
+      </div>
+      <a class="btn btn-azul" href="chamado/">Abrir chamado</a>
     </div>
   </div>
 </section>
@@ -130,7 +168,7 @@ footer img{height:34px}
       <p>Contrato mensal ou projeto pontual. Você fala com quem resolve.</p>
     </div>
     <div class="grade">
-      <article class="card"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 60 V48 a32 32 0 0 1 64 0 V60"/><rect x="11" y="52" width="16" height="26" rx="6"/><rect x="73" y="52" width="16" height="26" rx="6"/><path d="M81 78 q0 12 -20 12 h-5"/><rect x="42" y="85" width="14" height="10" rx="5" fill="#fff"/></svg></div><h3>Suporte e gestão de TI</h3><p>Suporte remoto e presencial, gestão de usuários, manutenção preventiva e controle dos equipamentos.</p></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 60 V48 a32 32 0 0 1 64 0 V60"/><rect x="11" y="52" width="16" height="26" rx="6"/><rect x="73" y="52" width="16" height="26" rx="6"/><path d="M81 78 q0 12 -20 12 h-5"/><rect x="42" y="85" width="14" height="10" rx="5" fill="#fff"/></svg></div><h3>Suporte e gestão de TI</h3><p>Suporte onde você estiver, gestão de usuários, manutenção preventiva e controle dos equipamentos.</p></article>
       <article class="card"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="20" r="10"/><circle cx="18" cy="78" r="10"/><circle cx="82" cy="78" r="10"/><circle cx="50" cy="56" r="7" fill="#fff"/><path d="M50 30 V49 M44 60 L27 72 M56 60 L73 72 M28 78 H72"/></svg></div><h3>Redes e Wi-Fi</h3><p>Projeto, implantação e gestão com UniFi, MikroTik e Aruba. Wi-Fi na empresa inteira e links redundantes.</p></article>
       <article class="card"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 8 L84 20 V46 C84 68 70 84 50 92 C30 84 16 68 16 46 V20 Z"/><path d="M34 50 L46 62 L68 38"/></svg></div><h3>Segurança e antivírus</h3><p>Antivírus gerenciado (Kaspersky, Bitdefender, ESET), EDR e proteção contra ransomware.</p></article>
       <article class="card"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="12" width="68" height="22" rx="4"/><rect x="16" y="39" width="68" height="22" rx="4"/><rect x="16" y="66" width="68" height="22" rx="4"/><circle cx="29" cy="23" r="3.5" fill="#fff"/><circle cx="29" cy="50" r="3.5" fill="#fff"/><circle cx="29" cy="77" r="3.5" fill="#fff"/><path d="M54 23 H72 M54 50 H72 M54 77 H72"/></svg></div><h3>Servidores e backup</h3><p>Windows Server, Active Directory, Hyper-V, servidores Dell PowerEdge e backup testado.</p></article>
@@ -146,7 +184,7 @@ footer img{height:34px}
   <div class="wrap">
     <div class="dif">
       <div><strong>25 anos</strong><b>De experiência</b><span>Atendendo empresas de todos os portes e áreas.</span></div>
-      <div><strong>Remoto</strong><b>e presencial</b><span>Presencial em Uberlândia e região, remoto em todo o Brasil.</span></div>
+      <div><strong>Onde estiver</strong><b>Prontos para atender</b><span>Abra seu chamado pelo site, do computador ou do celular.</span></div>
       <div><strong>Mensal</strong><b>ou por projeto</b><span>Contrato de suporte contínuo ou projetos com começo, meio e fim.</span></div>
       <div><strong>Ponta a ponta</strong><b>Da rede ao servidor</b><span>Do cabo e da fibra até o backup e a segurança dos dados.</span></div>
     </div>
@@ -165,6 +203,17 @@ footer img{height:34px}
       <div class="marcas"><span>UniFi</span><span>MikroTik</span><span>Aruba</span><span>Dell PowerEdge</span><span>Windows Server</span><span>Hyper-V</span><span>Kaspersky</span><span>Bitdefender</span><span>ESET</span><span>Home Assistant</span></div>
     </div>
     <div class="lado"><img src="assets/com3-logo-negativo.svg" alt="COM3 Tecnologia"></div>
+    <!-- FOTO DO FUNDADOR (pausado em 16/12/2026, aguardando foto nova). Para usar: troque a linha acima por este bloco
+         e troque o CSS .sobre .lado pelo bloco "foto" mais abaixo.
+    <figure class="lado foto" style="margin:0">
+      <img src="assets/cleicimar-siqueira.jpg" alt="Cleicimar Siqueira, fundador da COM3 Tecnologia" loading="lazy">
+      <figcaption>
+        <b>Cleicimar Siqueira</b>
+        <span>Fundador e Diretor de TI da COM3</span>
+        <em>UniFi UFSP · MikroTik MTCNA · Furukawa FCP<br>Especialista em TI para clínicas de imagem (RIS/PACS)</em>
+      </figcaption>
+    </figure>
+    -->
   </div>
 </section>
 
@@ -173,7 +222,10 @@ footer img{height:34px}
     <div>
       <h2>Vamos conversar sobre a TI da sua empresa?</h2>
       <p>Conte o que você precisa. A gente responde rápido e sem enrolação.</p>
-      <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> Chamar no WhatsApp</a>
+      <div class="acoes">
+        <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> Chamar no WhatsApp</a>
+        <a class="btn btn-linha" href="chamado/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg> Abra seu chamado</a>
+      </div>
     </div>
     <div class="dados">
       <a class="item" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg></span><span><small>WhatsApp</small><b>(34) 99179-0467</b></span></a>

@@ -11,16 +11,21 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Montserrat,'Segoe UI',Arial,sans-serif;color:#fff;text-align:center;
-background:radial-gradient(circle at 70% 30%,#0a45c9 0%,#0336A8 50%,#022a85 100%);padding:24px;box-sizing:border-box}
+background:radial-gradient(circle at 70% 30%,#0a45c9 0%,#0336A8 50%,#022a85 100%);padding:68px 24px 24px;box-sizing:border-box}
 img{height:46px;margin-bottom:34px}
 h1{font-size:30px;margin:0 0 12px}
 p{font-size:17px;opacity:.92;margin:0 0 28px;max-width:440px}
 a.btn{display:inline-block;background:#fff;color:#0336A8;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 26px}
 [hidden]{display:none!important}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden}
+.volta{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;background:#022a85;z-index:2}
+.volta a{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.volta a:hover{text-decoration:underline}
+.volta a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+iframe{position:fixed;top:44px;left:0;width:100%;height:calc(100% - 44px);border:0;background:#fff;visibility:hidden}
 </style>
 </head>
 <body>
+<nav class="volta"><a href="https://www.com3tecnologia.com.br/"><span aria-hidden="true">&larr;</span> Voltar ao site da COM3</a></nav>
 <main>
   <img src="../assets/com3-horizontal-branco.svg" alt="COM3 Tecnologia">
   <h1 id="titulo">Abrindo a central de chamados...</h1>

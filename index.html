@@ -102,7 +102,60 @@ footer img{height:34px}
 /* botão flutuante */
 .zap{position:fixed;right:22px;bottom:22px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .zap svg{width:32px;height:32px}
+/* efeitos dos botões e abas (só CSS; respeita quem desliga animações no aparelho) */
+@property --giro{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes giro{to{--giro:360deg}}
+@keyframes onda{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.65);opacity:0}}
+@keyframes desenha{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}
+@keyframes pulso{to{stroke-dashoffset:-240}}
+nav a:not(.btn){position:relative;padding:8px 0;transition:color .2s}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--azul),#4d8dff);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav a:not(.btn):hover::after,nav a.ativo:not(.btn)::after{transform:scaleX(1)}
+nav a.ativo:not(.btn){color:var(--azul)}
+.btn{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
+.btn:hover::after{left:125%}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #7fa9ff;outline-offset:3px}
+.btn svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn svg.zap-cor{width:25px;height:25px}
+nav .btn svg.zap-cor{width:22px;height:22px}
+.dados .bola svg.zap-cor{width:30px;height:30px}
+.btn:hover svg{transform:scale(1.14) rotate(-5deg)}
+.btn-azul,.btn-azul:hover{background:linear-gradient(135deg,#1c5bea 0%,var(--azul) 55%,var(--azul-esc) 100%)}
+.btn-azul{box-shadow:0 6px 18px rgba(3,54,168,.28)}
+.btn-azul:hover{box-shadow:0 12px 30px rgba(3,54,168,.45)}
+.btn-branco{box-shadow:0 8px 24px rgba(0,10,50,.25)}
+.btn-branco::after{background:linear-gradient(100deg,transparent,rgba(3,54,168,.16),transparent)}
+.btn-branco:hover{box-shadow:0 12px 34px rgba(255,255,255,.28)}
+.btn-linha{background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.btn-linha:hover{background:rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(90,150,255,.35)}
+.btn-chamado,.btn-chamado:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--giro),var(--azul) 0 55%,#6aa5ff 75%,#d6e5ff 85%,var(--azul) 100%) border-box}
+.btn-chamado{animation:giro 4s linear infinite}
+.btn-chamado::after{background:linear-gradient(100deg,transparent,rgba(3,54,168,.16),transparent)}
+.btn-chamado:hover{box-shadow:0 10px 26px rgba(3,54,168,.25)}
+a[href="chamado/"] svg path:last-child,.faixa .ic svg path:last-child{stroke-dasharray:14}
+a[href="chamado/"]:hover svg path:last-child,.faixa .caixa:hover .ic svg path:last-child{animation:desenha .6s ease both}
+.faixa .caixa{overflow:hidden;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--giro),#dbe4f7 0 60%,#4d8dff 78%,var(--azul) 88%,#dbe4f7 100%) border-box;animation:giro 6s linear infinite}
+.faixa .caixa>*{position:relative;z-index:1}
+.faixa .caixa>.arte{position:absolute;z-index:0;right:0;top:0;height:100%;width:520px;max-width:100%;pointer-events:none}
+.arte path{fill:none;stroke:#e6edfb;stroke-width:2}
+.arte .luz{stroke:#4d8dff;stroke-linecap:round;stroke-dasharray:22 218;animation:pulso 5s linear infinite}
+.arte .luz.b{animation-duration:7s;animation-delay:-2s}
+.arte circle{fill:#fff;stroke:#c9d9f8;stroke-width:2}
+.faixa .ic{background:linear-gradient(135deg,#1c5bea,var(--azul) 60%,var(--azul-esc));box-shadow:0 8px 22px rgba(3,54,168,.35)}
+.card .ic{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card:hover .ic{transform:translateY(-3px) rotate(-4deg);box-shadow:0 10px 22px rgba(3,54,168,.35)}
+.zap{transition:transform .2s}
+.zap:hover{transform:scale(1.08)}
+.zap::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:onda 2.6s ease-out infinite}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 @media (max-width:860px){
+  .faixa .caixa>.arte{display:none}
   nav a:not(.btn){display:none}
   nav .btn-azul{display:none}
   nav{gap:0}
@@ -128,7 +181,7 @@ footer img{height:34px}
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
       <a class="btn btn-chamado" href="chamado/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg> Abra seu chamado</a>
-      <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> WhatsApp</a>
+      <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg class="zap-cor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366" stroke="#25D366" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="#fff"/></svg> WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -141,7 +194,7 @@ footer img{height:34px}
     <h1>TI completa para a sua empresa funcionar sem parar.</h1>
     <p>Suporte, redes, segurança, servidores, cabeamento estruturado, fibra óptica e automação. Onde você estiver, estamos prontos para te atender.</p>
     <div class="acoes">
-      <a class="btn btn-branco" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> Falar no WhatsApp</a>
+      <a class="btn btn-branco" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg class="zap-cor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366" stroke="#25D366" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="#fff"/></svg> Falar no WhatsApp</a>
       <a class="btn btn-linha" href="chamado/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg> Abra seu chamado</a>
     </div>
   </div>
@@ -150,6 +203,11 @@ footer img{height:34px}
 <section class="faixa" aria-label="Abrir chamado">
   <div class="wrap">
     <div class="caixa">
+      <svg class="arte" viewBox="0 0 520 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <path d="M60 130V96l34-34h120l30-30V0"/><path d="M200 130v-22l26-26h150l34-34h110"/><path d="M330 0v18l24 24h60l30 30v58"/>
+        <path class="luz" d="M60 130V96l34-34h120l30-30V0"/><path class="luz b" d="M200 130v-22l26-26h150l34-34h110"/><path class="luz" d="M330 0v18l24 24h60l30 30v58"/>
+        <circle cx="94" cy="62" r="5"/><circle cx="226" cy="82" r="5"/><circle cx="410" cy="48" r="5"/><circle cx="354" cy="42" r="5"/>
+      </svg>
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg></div>
       <div>
         <h2>Precisa de suporte? Abra seu chamado aqui!</h2>
@@ -223,12 +281,12 @@ footer img{height:34px}
       <h2>Vamos conversar sobre a TI da sua empresa?</h2>
       <p>Conte o que você precisa. A gente responde rápido e sem enrolação.</p>
       <div class="acoes">
-        <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg> Chamar no WhatsApp</a>
+        <a class="btn btn-azul" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><svg class="zap-cor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366" stroke="#25D366" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="#fff"/></svg> Chamar no WhatsApp</a>
         <a class="btn btn-linha" href="chamado/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="m11 16.5 1.6 1.6 3.4-3.4"/></svg> Abra seu chamado</a>
       </div>
     </div>
     <div class="dados">
-      <a class="item" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg></span><span><small>WhatsApp</small><b>(34) 99179-0467</b></span></a>
+      <a class="item" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener"><span class="bola"><svg class="zap-cor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366" stroke="#25D366" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="#fff"/></svg></span><span><small>WhatsApp</small><b>(34) 99179-0467</b></span></a>
       <a class="item" href="mailto:contato@com3tecnologia.com.br"><span class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><span><small>E-mail</small><b>contato@com3tecnologia.com.br</b></span></a>
       <a class="item" href="https://www.instagram.com/com3tecnologia/" target="_blank" rel="noopener"><span class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></span><span><small>Instagram</small><b>@com3tecnologia</b></span></a>    </div>
   </div>
@@ -243,5 +301,18 @@ footer img{height:34px}
 </footer>
 
 <a class="zap" href="https://wa.me/5534991790467?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20COM3." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" style="color:#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.3-.9 1.7-.7.4-1.6.5-3.3-.2-2-.8-3.6-2.6-4.2-3.6-.6-1-.9-2-.5-2.9z" fill="currentColor"/></svg></a>
+<script>
+// Marca no menu a aba da seção que está na tela
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var abas = document.querySelectorAll('nav a[href^="#"]');
+  var ob = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      abas.forEach(function (a) { if (a.hash === '#' + e.target.id) a.classList.toggle('ativo', e.isIntersecting); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  abas.forEach(function (a) { var s = document.querySelector(a.hash); if (s) ob.observe(s); });
+})();
+</script>
 </body>
 </html>

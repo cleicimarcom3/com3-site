@@ -93,7 +93,8 @@ section{padding:96px 0}
 .marcas span{background:var(--cinza);border:1px solid var(--borda);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#33373f}
 .sobre .lado{background:var(--preto);border-radius:24px;padding:56px 40px;display:flex;align-items:center;justify-content:center}
 .sobre .lado img{width:100%;max-width:300px}
-/* bloco "foto" (pausado): .sobre .lado.foto{padding:0;display:block;overflow:hidden;max-width:420px;justify-self:center;width:100%} .sobre .lado.foto img{display:block;max-width:none;aspect-ratio:4/5;object-fit:cover} */
+.sobre .lado.foto{padding:0;display:block;overflow:hidden;max-width:420px;justify-self:center;width:100%}
+.sobre .lado.foto img{display:block;max-width:none;aspect-ratio:4/5;object-fit:cover}
 .sobre .lado figcaption{padding:22px 26px 26px;color:#fff}
 .sobre .lado figcaption b{display:block;font-size:19px;font-weight:700}
 .sobre .lado figcaption span{display:block;color:#c7ccd8;font-size:14px;margin-top:4px}
@@ -292,9 +293,8 @@ a[href="chamado/"]:hover svg path:last-child,.faixa .caixa:hover .ic svg path:la
       <p>Trabalhamos com as principais marcas do mercado e cuidamos de tudo: da infraestrutura física, como cabeamento e fibra, até servidores, backup e segurança.</p>
       <div class="marcas"><span>UniFi</span><span>MikroTik</span><span>Aruba</span><span>Dell PowerEdge</span><span>Windows Server</span><span>Hyper-V</span><span>Kaspersky</span><span>Bitdefender</span><span>ESET</span><span>Home Assistant</span></div>
     </div>
-    <div class="lado"><img src="assets/com3-logo-negativo.svg" alt="COM3 Tecnologia"></div>
-    <!-- FOTO DO FUNDADOR (pausado em 16/12/2026, aguardando foto nova). Para usar: troque a linha acima por este bloco
-         e troque o CSS .sobre .lado pelo bloco "foto" mais abaixo.
+    <!-- FOTO DO FUNDADOR: ativada em 22/12/2026 (foto do evento, blazer claro). Para voltar ao logo use:
+    <div class="lado"><img src="assets/com3-logo-negativo.svg" alt="COM3 Tecnologia"></div> -->
     <figure class="lado foto" style="margin:0">
       <img src="assets/cleicimar-siqueira.jpg" alt="Cleicimar Siqueira, fundador da COM3 Tecnologia" loading="lazy">
       <figcaption>
@@ -303,7 +303,6 @@ a[href="chamado/"]:hover svg path:last-child,.faixa .caixa:hover .ic svg path:la
         <em>UniFi UFSP · MikroTik MTCNA · Furukawa FCP<br>Especialista em TI para clínicas de imagem (RIS/PACS)</em>
       </figcaption>
     </figure>
-    -->
   </div>
 </section>
 
